@@ -57,7 +57,6 @@
     <string name="dolby_reset_all_toast">همه پروفایل‌ها با موفقیت بازنشانی شدند</string>
     <string name="dolby_hp_virtualizer_dolby_strength">قدرت شبیه‌ساز صدای فراگیر</string>
     <string name="dolby_dialogue_enhancer_dolby_strength">قدرت تقویت‌کننده دیالوگ</string>
-    <string name="dolby_notification_listener_label">سرویس دالبی اتموس</string>
     <string name="loading">در حال بارگذاری...</string>
 
     <!-- Dolby profiles -->
@@ -172,11 +171,6 @@
     <string name="preset_import_failed">درون‌ریزی ناموفق بود</string>
 
     <!-- Notification Access -->
-    <string name="notification_access_required">دسترسی به اعلان‌ها مورد نیاز است</string>
-    <string name="notification_access_required_desc">برای اجرای دالبی اتموس در پس‌زمینه و امکان تغییر خودکار پروفایل، دسترسی به اعلان‌ها را فعال کنید.</string>
-    <string name="enable_notification_access">فعال‌سازی دسترسی به اعلان‌ها</string>
-    <string name="enable_notification_access_desc">برای اجرای دالبی اتموس در پس‌زمینه و امکان تغییر خودکار پروفایل، دسترسی به اعلان‌ها را فعال کنید.</string>
-    <string name="notification_access_permission_details">این مجوز به دالبی اتموس اجازه می‌دهد:\n\n• به‌طور مداوم در پس‌زمینه اجرا شود\n• پروفایل‌های صوتی را به‌طور خودکار تغییر دهد\n• برنامه‌های پیش‌زمینه را نظارت کند\n\nاعلان‌های شما خوانده یا تغییر داده نخواهند شد.</string>
     <string name="open_settings">باز کردن تنظیمات</string>
     <string name="cancel">لغو</string>
 
