@@ -52,6 +52,19 @@
                        android:value="content://org.lunaris.dolby.summary/dolby" />
         </activity>
 
+        <activity-alias
+            android:name=".ui.DolbyActivityLauncher"
+            android:targetActivity=".ui.DolbyActivity"
+            android:label="@string/dolby_title"
+            android:icon="@mipmap/ic_launcher"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="org.lunaris.dolby.fileprovider"
