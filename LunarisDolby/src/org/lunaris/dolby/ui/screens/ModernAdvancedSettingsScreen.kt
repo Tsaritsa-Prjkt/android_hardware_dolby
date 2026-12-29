@@ -7,6 +7,8 @@
 
 package org.lunaris.dolby.ui.screens
 
+import android.content.ComponentName
+import android.content.pm.PackageManager
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -33,9 +35,11 @@ import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Launch
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.RecordVoiceOver
+import androidx.compose.material.icons.rounded.SettingsApplications
 import androidx.compose.material.icons.rounded.Speaker
 import androidx.compose.material.icons.rounded.SurroundSound
 import androidx.compose.material.icons.rounded.Tune
@@ -53,9 +57,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -148,6 +155,22 @@ private fun ModernAdvancedSettingsContent(
     bottomPadding: Dp,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val launcherAlias = remember(context) {
+        ComponentName(context, "org.lunaris.dolby.ui.DolbyActivityLauncher")
+    }
+    val volumeLevelerSupported = remember(context) {
+        context.resources.getBoolean(R.bool.dolby_volume_leveler_supported)
+    }
+    val stereoWideningSupported = remember(context) {
+        context.resources.getBoolean(R.bool.dolby_stereo_widening_supported)
+    }
+    var showInLauncher by remember {
+        mutableStateOf(
+            context.packageManager.getComponentEnabledSetting(launcherAlias) !=
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+        )
+    }
     val profileEntries = stringArrayResource(R.array.dolby_profile_entries)
     val profileValues = stringArrayResource(R.array.dolby_profile_values)
     val activeProfileIndex = profileValues.indexOfFirst { it.toIntOrNull() == state.settings.currentProfile }
@@ -317,18 +340,20 @@ private fun ModernAdvancedSettingsContent(
                 }
             }
 
-            item(key = "volume_leveler") {
-                ModernSettingsCard(
-                    title = stringResource(R.string.dolby_volume_leveler),
-                    icon = Icons.Rounded.VolumeDown
-                ) {
-                    ModernSettingSwitch(
+            if (volumeLevelerSupported) {
+                item(key = "volume_leveler") {
+                    ModernSettingsCard(
                         title = stringResource(R.string.dolby_volume_leveler),
-                        subtitle = stringResource(R.string.dolby_volume_leveler_summary),
-                        checked = state.settings.volumeLevelerEnabled,
-                        onCheckedChange = { viewModel.setVolumeLeveler(it) },
-                        icon = Icons.Rounded.BarChart
-                    )
+                        icon = Icons.Rounded.VolumeDown
+                    ) {
+                        ModernSettingSwitch(
+                            title = stringResource(R.string.dolby_volume_leveler),
+                            subtitle = stringResource(R.string.dolby_volume_leveler_summary),
+                            checked = state.settings.volumeLevelerEnabled,
+                            onCheckedChange = { viewModel.setVolumeLeveler(it) },
+                            icon = Icons.Rounded.BarChart
+                        )
+                    }
                 }
             }
 
@@ -352,13 +377,17 @@ private fun ModernAdvancedSettingsContent(
                                     title = stringResource(R.string.dolby_hp_virtualizer),
                                     subtitle = stringResource(R.string.dolby_hp_virtualizer_summary),
                                     checked = state.profileSettings.headphoneVirtualizerEnabled,
-                                    badgeText = state.profileSettings.stereoWideningAmount.toString(),
+                                    badgeText = if (stereoWideningSupported) {
+                                        state.profileSettings.stereoWideningAmount.toString()
+                                    } else {
+                                        null
+                                    },
                                     onCheckedChange = { viewModel.setHeadphoneVirtualizer(it) },
                                     icon = Icons.Rounded.Headphones
                                 )
 
                                 AnimatedVisibility(
-                                    visible = state.profileSettings.headphoneVirtualizerEnabled,
+                                    visible = stereoWideningSupported && state.profileSettings.headphoneVirtualizerEnabled,
                                     enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
                                         expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()),
                                     exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
@@ -456,6 +485,32 @@ private fun ModernAdvancedSettingsContent(
                         onAction = { viewModel.setDolbyEnabled(true) }
                     )
                 }
+            }
+        }
+
+        item(key = "app_settings") {
+            ModernSettingsCard(
+                title = stringResource(R.string.dolby_category_app),
+                icon = Icons.Rounded.SettingsApplications
+            ) {
+                ModernSettingSwitch(
+                    title = stringResource(R.string.dolby_show_in_launcher),
+                    subtitle = stringResource(R.string.dolby_show_in_launcher_summary),
+                    checked = showInLauncher,
+                    onCheckedChange = { enabled ->
+                        context.packageManager.setComponentEnabledSetting(
+                            launcherAlias,
+                            if (enabled) {
+                                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                            } else {
+                                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                            },
+                            PackageManager.DONT_KILL_APP
+                        )
+                        showInLauncher = enabled
+                    },
+                    icon = Icons.Rounded.Launch
+                )
             }
         }
     }
