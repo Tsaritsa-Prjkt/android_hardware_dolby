@@ -57,7 +57,6 @@
     <string name="dolby_reset_all_toast">Na-reset na lahat ng profile</string>
     <string name="dolby_hp_virtualizer_dolby_strength">Tindi ng virtual na surround sound</string>
     <string name="dolby_dialogue_enhancer_dolby_strength">Antas ng pagpapalinaw ng usapan</string>
-    <string name="dolby_notification_listener_label">Serbisyo ng Dolby Atmos</string>
     <string name="loading">Naglo-load…</string>
 
     <!-- Dolby profiles -->
@@ -172,11 +171,6 @@
     <string name="preset_import_failed">Hindi na-import</string>
 
     <!-- Notification Access -->
-    <string name="notification_access_required">Kailangan ng Notification Access</string>
-    <string name="notification_access_required_desc">I-enable ang notification access para manatiling gumagana ang Dolby Atmos sa background at para mag-auto-switch ng profile.</string>
-    <string name="enable_notification_access">Payagan ang pag-access sa mga notification</string>
-    <string name="enable_notification_access_desc">I-enable ang notification access para manatiling gumagana ang Dolby Atmos sa background at para mag-auto-switch ng profile.</string>
-    <string name="notification_access_permission_details">Pinapayagan nito ang Dolby Atmos na:\n\n• Patuloy na gumana sa background\n• Awtomatikong magpalit ng audio profile\n• Subaybayan kung aling app ang kasalukuyang ginagamit\n\nHindi babasahin o babaguhin ang iyong mga notification.</string>
     <string name="open_settings">Buksan ang mga setting</string>
     <string name="cancel">Kanselahin</string>
 

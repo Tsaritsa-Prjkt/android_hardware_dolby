@@ -57,7 +57,6 @@
     <string name="dolby_reset_all_toast">Đã đặt lại tất cả cấu hình thành công</string>
     <string name="dolby_hp_virtualizer_dolby_strength">Cường độ âm thanh vòm ảo</string>
     <string name="dolby_dialogue_enhancer_dolby_strength">Cường độ tăng cường hội thoại</string>
-    <string name="dolby_notification_listener_label">Dịch vụ Dolby Atmos</string>
     <string name="loading">Đang tải...</string>
 
     <!-- Dolby profiles -->
@@ -172,11 +171,6 @@
     <string name="preset_import_failed">Nhập thất bại</string>
 
     <!-- Notification Access -->
-    <string name="notification_access_required">Yêu cầu quyền truy cập thông báo</string>
-    <string name="notification_access_required_desc">Bật quyền truy cập thông báo để Dolby Atmos hoạt động liên tục trong nền và cho phép tự động chuyển đổi cấu hình.</string>
-    <string name="enable_notification_access">Bật quyền truy cập thông báo</string>
-    <string name="enable_notification_access_desc">Bật quyền truy cập thông báo để Dolby Atmos hoạt động liên tục trong nền và cho phép tự động chuyển đổi cấu hình.</string>
-    <string name="notification_access_permission_details">Quyền này cho phép Dolby Atmos:\n\n• Chạy liên tục trong nền\n• Tự động chuyển đổi cấu hình âm thanh\n• Theo dõi ứng dụng đang hoạt động\n\nThông báo của bạn sẽ không được đọc hoặc chỉnh sửa.</string>
     <string name="open_settings">Mở Cài đặt</string>
     <string name="cancel">Hủy</string>
 
