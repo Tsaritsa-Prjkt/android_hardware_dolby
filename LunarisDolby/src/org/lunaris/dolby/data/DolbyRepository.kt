@@ -67,7 +67,7 @@ class DolbyRepository private constructor(private val context: Context) : AutoCl
                 DolbyConstants.dlog(TAG, "Lost audio effect control, recreating")
                 dolbyEffect.release()
                 dolbyEffect = createDolbyEffect()
-                dolbyEffect.dsOn = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
+                dolbyEffect.dsOn = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, true)
                 if (!shouldBypassDolbyProcessing()) {
                     restoreSavedProfileIfNeeded()
                 }

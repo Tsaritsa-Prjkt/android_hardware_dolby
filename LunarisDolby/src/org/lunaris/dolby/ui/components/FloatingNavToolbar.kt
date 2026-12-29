@@ -9,7 +9,6 @@ package org.lunaris.dolby.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandHorizontally
@@ -83,7 +82,6 @@ fun FloatingNavToolbar(
     ) {
         Row(
             modifier = Modifier
-                .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())
                 .padding(6.dp)
                 .selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
