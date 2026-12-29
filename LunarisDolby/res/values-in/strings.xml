@@ -57,7 +57,6 @@
     <string name="dolby_reset_all_toast">Semua profil berhasil diatur ulang</string>
     <string name="dolby_hp_virtualizer_dolby_strength">Kekuatan virtualisasi surround</string>
     <string name="dolby_dialogue_enhancer_dolby_strength">Kekuatan peningkat dialog</string>
-    <string name="dolby_notification_listener_label">Layanan Dolby Atmos</string>
     <string name="loading">Memuat...</string>
 
     <!-- Dolby profiles -->
@@ -172,11 +171,6 @@
     <string name="preset_import_failed">Impor gagal</string>
 
     <!-- Notification Access -->
-    <string name="notification_access_required">Akses notifikasi diperlukan</string>
-    <string name="notification_access_required_desc">Aktifkan akses notifikasi agar Dolby Atmos tetap berjalan di latar belakang dan dapat mengganti profil secara otomatis.</string>
-    <string name="enable_notification_access">Aktifkan akses notifikasi</string>
-    <string name="enable_notification_access_desc">Aktifkan akses notifikasi agar Dolby Atmos tetap berjalan di latar belakang dan dapat mengganti profil secara otomatis.</string>
-    <string name="notification_access_permission_details">Izin ini memungkinkan Dolby Atmos untuk:\n\n• Berjalan terus di latar belakang\n• Mengganti profil audio secara otomatis\n• Memantau aplikasi yang aktif\n\nNotifikasi Anda tidak akan dibaca atau diubah.</string>
     <string name="open_settings">Buka setelan</string>
     <string name="cancel">Batal</string>
 

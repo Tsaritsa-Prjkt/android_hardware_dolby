@@ -58,7 +58,6 @@ import org.lunaris.dolby.ui.components.ExpressiveLoadingState
 import org.lunaris.dolby.ui.components.ModernConfirmDialog
 import org.lunaris.dolby.ui.components.ModernIeqSelector
 import org.lunaris.dolby.ui.components.ModernProfileSelector
-import org.lunaris.dolby.ui.components.NotificationListenerPermissionCard
 import org.lunaris.dolby.ui.viewmodel.DolbyViewModel
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -227,10 +226,6 @@ private fun ModernDolbySettingsContent(
                 outputDeviceText = outputDeviceText,
                 outputDeviceIcon = outputDeviceIcon,
             )
-        }
-
-        item(key = "notification_permission") {
-            NotificationListenerPermissionCard()
         }
 
         item(key = "profile_selector") {

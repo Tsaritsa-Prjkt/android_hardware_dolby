@@ -57,7 +57,6 @@
     <string name="dolby_reset_all_toast">已重設所有設定檔</string>
     <string name="dolby_hp_virtualizer_dolby_strength">環繞虛擬化強度</string>
     <string name="dolby_dialogue_enhancer_dolby_strength">對話增強強度</string>
-    <string name="dolby_notification_listener_label">Dolby Atmos 服務</string>
     <string name="loading">載入中...</string>
 
     <!-- Dolby profiles -->
@@ -172,11 +171,6 @@
     <string name="preset_import_failed">匯入失敗</string>
 
     <!-- Notification Access -->
-    <string name="notification_access_required">需要通知存取權限</string>
-    <string name="notification_access_required_desc">啟用通知存取權限以確保 Dolby Atmos 能在背景執行並支援自動切換設定檔。</string>
-    <string name="enable_notification_access">啟用通知存取權限</string>
-    <string name="enable_notification_access_desc">啟用通知存取權限以確保 Dolby Atmos 能在背景執行並支援自動切換設定檔。</string>
-    <string name="notification_access_permission_details">此權限將允許 Dolby Atmos 執行下列操作：\n\n• 在背景持續執行\n• 自動切換音訊設定檔\n• 偵測目前正在使用的應用程式\n\n您的通知內容不會被讀取或修改。</string>
     <string name="open_settings">開啟設定</string>
     <string name="cancel">取消</string>
 

@@ -57,7 +57,6 @@
     <string name="dolby_reset_all_toast">Все профили успешно сброшены</string>
     <string name="dolby_hp_virtualizer_dolby_strength">Интенсивность объёмного звучания</string>
     <string name="dolby_dialogue_enhancer_dolby_strength">Интенсивность улучшения речи</string>
-    <string name="dolby_notification_listener_label">Служба Dolby Atmos</string>
     <string name="loading">Загрузка…</string>
 
     <!-- Dolby profiles -->
@@ -172,11 +171,6 @@
     <string name="preset_import_failed">Не удалось импортировать пресет</string>
 
     <!-- Notification Access -->
-    <string name="notification_access_required">Нужен доступ к уведомлениям</string>
-    <string name="notification_access_required_desc">Разрешите доступ к уведомлениям для фоновой работы Dolby Atmos и автоматического переключения профилей.</string>
-    <string name="enable_notification_access">Разрешить доступ к уведомлениям</string>
-    <string name="enable_notification_access_desc">Разрешите доступ к уведомлениям для фоновой работы Dolby Atmos и автоматического переключения профилей.</string>
-    <string name="notification_access_permission_details">Это разрешение позволяет Dolby Atmos:\n\n• постоянно работать в фоновом режиме;\n• автоматически переключать аудиопрофили;\n• отслеживать активные приложения.\n\nВаши уведомления не читаются и не изменяются.</string>
     <string name="open_settings">Открыть настройки</string>
     <string name="cancel">Отмена</string>
 
