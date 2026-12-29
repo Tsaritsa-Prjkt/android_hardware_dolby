@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class DolbyRepository(private val context: Context) : AutoCloseable {
+class DolbyRepository private constructor(private val context: Context) : AutoCloseable {
 
     private val audioManager = context.getSystemService(AudioManager::class.java)
     private var dolbyEffect = createDolbyEffect()
@@ -55,6 +55,7 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         }
     }
 
+    @Synchronized
     private fun checkEffect() {
         if (isReleased) {
             DolbyConstants.dlog(TAG, "Repository released, skipping effect check")
@@ -145,21 +146,24 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         }
     }
 
+    @Synchronized
     fun applySavedState() {
         if (isReleased) return
-            checkEffect()
         try {
+            checkEffect()
             applySavedStateInternal()
         } catch (e: RuntimeException) {
-            // The effect may reject parameters if control was lost; recreate once.
+            // Right after boot or if control was lost, the effect may reject parameters; recreate once.
             Log.w(TAG, "Failed to apply saved state, recreating effect: ${e.message}")
             try {
                 dolbyEffect.release()
                 dolbyEffect = createDolbyEffect()
                 applySavedStateInternal()
-            } catch (e: RuntimeException) {
-                Log.e(TAG, "Failed to apply saved state: ${e.message}")
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to apply saved state: ${e.message}")
             }
+        } catch (e: Exception) {
+            Log.w(TAG, "Error applying saved state: ${e.message}")
         }
     }
 
@@ -979,24 +983,26 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         }
     }
     
-    private fun release() {
-        if (!isReleased) {
-            DolbyConstants.dlog(TAG, "Releasing repository resources")
-            isReleased = true
-            try {
-                dolbyEffect.release()
-            } catch (e: Exception) {
-                DolbyConstants.dlog(TAG, "Error releasing effect: ${e.message}")
-            }
-        }
-    }
-    
-    override fun close() {
-        release()
-    }
+    // Shared across the persistent process; individual callers have nothing to release.
+    override fun close() {}
 
     companion object {
         private const val TAG = "DolbyRepository"
+
+        @Volatile private var shared: DolbyRepository? = null
+
+        fun get(context: Context): DolbyRepository =
+            shared ?: synchronized(this) {
+                shared ?: DolbyRepository(context.applicationContext).also { shared = it }
+            }
+
+        /** Returns null instead of throwing when the DAP effect cannot be created yet (e.g. early boot). */
+        fun getOrNull(context: Context): DolbyRepository? = try {
+            get(context)
+        } catch (e: Exception) {
+            Log.w(TAG, "Dolby effect unavailable: ${e.message}")
+            null
+        }
         private const val EFFECT_PRIORITY = 100
 
         @Volatile

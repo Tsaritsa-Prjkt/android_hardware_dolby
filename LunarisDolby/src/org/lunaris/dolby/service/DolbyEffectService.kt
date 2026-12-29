@@ -118,7 +118,11 @@ class DolbyEffectService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        repository = DolbyRepository(this)
+        repository = DolbyRepository.getOrNull(this) ?: run {
+            Log.w(TAG, "Dolby effect unavailable at service start, stopping")
+            stopSelf()
+            return
+        }
         deviceStateManager = DeviceStateManager(this)
 
         communicationBypassActive = isCommunicationMode(audioManager.mode)
@@ -256,6 +260,7 @@ class DolbyEffectService : Service() {
         "name=$productName,type=$type,id=$id,address=$address,isSink=$isSink"
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (!::repository.isInitialized) return START_NOT_STICKY
         if (isCommunicationMode(audioManager.mode)) {
             enterCommunicationBypass()
         } else if (!communicationBypassActive) {
@@ -267,6 +272,8 @@ class DolbyEffectService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         handler.removeCallbacks(restoreAfterCommunication)
+        handler.removeCallbacksAndMessages(null)
+        if (!::repository.isInitialized) return
 
         if (!communicationBypassActive && isDeviceStateMemoryEnabled) {
             previousActiveDevice?.let { device ->
@@ -279,8 +286,6 @@ class DolbyEffectService : Service() {
         audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
         audioManager.unregisterAudioPlaybackCallback(playbackCallback)
         repository.setCommunicationBypassActive(false)
-        handler.removeCallbacksAndMessages(null)
-        repository.close()
         Log.d(TAG, "Dolby effect service destroyed")
     }
 

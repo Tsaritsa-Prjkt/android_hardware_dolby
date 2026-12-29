@@ -14,8 +14,6 @@ import org.lunaris.dolby.service.DolbyEffectService
 
 class DolbyTileService : TileService() {
 
-    private val repositoryDelegate = lazy { DolbyRepository(applicationContext) }
-    private val repository by repositoryDelegate
 
     override fun onStartListening() {
         super.onStartListening()
@@ -24,22 +22,19 @@ class DolbyTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
+        val repository = DolbyRepository.getOrNull(applicationContext) ?: return
         val enabled = repository.getDolbyEnabled()
         repository.setDolbyEnabled(!enabled)
         if (enabled) DolbyEffectService.stop(this) else DolbyEffectService.start(this)
         updateTile()
     }
 
-    override fun onDestroy() {
-        if (repositoryDelegate.isInitialized()) repository.close()
-        super.onDestroy()
-    }
-
     private fun updateTile() {
+        val repository = DolbyRepository.getOrNull(applicationContext) ?: return
         qsTile?.apply {
             val enabled = repository.getDolbyEnabled()
             state = if (enabled) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-            subtitle = getProfileName()
+            subtitle = getProfileName(repository)
             stateDescription = getString(
                 if (enabled) R.string.dolby_tile_state_on else R.string.dolby_tile_state_off
             )
@@ -47,7 +42,7 @@ class DolbyTileService : TileService() {
         }
     }
 
-    private fun getProfileName(): String {
+    private fun getProfileName(repository: DolbyRepository): String {
         val profile = repository.getCurrentProfile()
         val profiles = resources.getStringArray(R.array.dolby_profile_entries)
         val profileValues = resources.getStringArray(R.array.dolby_profile_values)
